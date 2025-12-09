@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dynamic-ds-demo
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  datasource:
+    driver-class-name: org.h2.Driver
+
+# 自定义多数据源配置，两套 H2 内存库模拟不同盟市的物理隔离
+app:
+  downstream:
+    # Feign 指向本机端口，便于单体应用内自调用
+    base-url: http://localhost:${server.port:8080}
+  datasource:
+    city150100:
+      driver-class-name: org.h2.Driver
+      url: jdbc:h2:mem:city_150100;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      username: sa
+      password:
+    city150200:
+      driver-class-name: org.h2.Driver
+      url: jdbc:h2:mem:city_150200;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      username: sa
+      password:
+
+logging:
+  level:
+    com.example.dynamic: INFO
