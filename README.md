@@ -69,7 +69,6 @@ mvn spring-boot:run
 ## 目录速览
 - `src/main/java/com/example/dynamic/`：业务代码（上下文、配置、数据源、业务、Web 层）
 - `src/main/resources/application.yml`：端口、H2、多数据源与 Feign 自调用配置
-- `ARTICLE_IMPLEMENTATION.md`：与设计要点对应关系说明（中文）
 
 ## 常见问题
 - **未携带 `x-city-code` 会怎样？** 使用默认租户 `150100`，便于开箱即用。
